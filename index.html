@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elea Client — Minecraft Java PvP</title>
+<meta name="description" content="An independent PvP client for Minecraft: Java Edition. Explore the 1.8.9 preview, Microsoft sign-in and local account storage.">
+<meta name="theme-color" content="#0e031d">
+<link rel="icon" href="elea.png">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;font:16px/1.5 "Segoe UI",system-ui,sans-serif;color:#fbf9ff;background:#0e031d}
+body{margin:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding:clamp(20px,3vw,54px);background:url(sky.webp) center/100% 100% no-repeat}
+header,footer,nav,.status,a,button{display:flex;align-items:center}
+header,footer{justify-content:space-between;gap:18px}
+a,button{font:inherit;font-weight:500;justify-content:center;gap:10px;text-decoration:none;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.glass,dialog{background:linear-gradient(165deg,#b99eff30,#3d215941 55%,#9552ed30),#14072166;border:1px solid #d2afff47;border-top-color:#eee3ff85;box-shadow:inset 0 1px 9px #e4caff0e,0 6px 24px #09001e36;backdrop-filter:blur(16px);border-radius:16px}
+.glass,.status{font-size:.92rem;padding:12px 19px}
+.status{gap:11px;color:#f5edff}
+.status:before{content:"";width:9px;height:9px;border-radius:50%;background:#66efbc;box-shadow:0 0 13px #40ffae73}
+main{flex:1;display:grid;place-content:center;justify-items:center;text-align:center;padding:50px 0 66px}
+.logo{width:clamp(300px,54vh,570px);height:clamp(124px,22vh,234px);display:grid;place-content:center;pointer-events:none}
+.logo img{width:100%;filter:drop-shadow(0 0 22px #9a36ff36)}
+h1{font-size:clamp(3.2rem,5vw,5.5rem);line-height:1.06;letter-spacing:-.055em;font-weight:650;margin:12px 0 16px}
+main p{color:#d9cbe9;font-size:clamp(1rem,1.42vw,1.35rem);margin:0 auto 34px;text-wrap:balance;max-width:55ch}
+nav{gap:14px}
+nav .glass{min-width:192px;min-height:56px;font-size:1.02rem;gap:16px}
+.primary{background:linear-gradient(165deg,#b280ff,#7934de 55%,#5821b3);box-shadow:inset 0 1px 8px #f7deff44,0 6px 36px #8138ff40}
+button,a{transition:transform .2s,filter .2s}
+button:hover,a:hover{transform:translateY(-2px);filter:brightness(1.25)}
+:focus-visible{outline:3px solid #dec8ff;outline-offset:5px}
+footer{text-shadow:0 1px 3px #09001e,0 0 5px #09001e,0 0 8px #09001e;color:#c6b6d6;font-size:.81rem}
+footer span{font-size:.88rem;color:#efe6ff;display:flex;align-items:center;gap:12px}
+footer i{height:14px;border-left:1px solid #ffffff55}
+dialog{background:#170d29ed;color:inherit;width:min(92vw,510px);padding:30px;max-height:88svh;border-radius:24px}
+dialog::backdrop{background:#060112a6;backdrop-filter:blur(9px)}
+.close{position:absolute;right:18px;top:18px;border-radius:12px;padding:8px}
+h2{font-size:1.65rem;letter-spacing:-.035em;margin:0 42px 18px 0}
+h3{font-size:1rem;margin:18px 0 4px;color:#e3c9ff}
+dialog p{margin:0;color:#d4c9e6;font-size:.94rem}
+dialog a{display:inline;text-decoration:underline}
+dialog img{width:100%;max-width:380px;display:block;margin:auto;border-radius:12px}
+@media(max-aspect-ratio:1/1){
+body{background-size:155% 100%;background-image:linear-gradient(transparent 84%,#0e031dcc),url(sky.webp)}
+footer{flex-direction:column-reverse;text-align:center;gap:12px}
+.logo{width:min(110vw,450px);height:min(45vw,184px)}
+main{overflow:clip;display:flex;flex-direction:column;justify-content:center;align-items:center}
+}
+@media(max-width:540px){
+header .glass{padding:10px 12px;font-size:.8rem;border-radius:13px;gap:7px}
+header{gap:6px}
+nav{flex-direction:column;width:min(100%,290px);gap:12px}
+nav .glass{width:100%;min-height:50px}
+main{padding:36px 0}
+main p{max-width:29ch;margin-bottom:26px}
+footer{font-size:.72rem}
+dialog{padding:24px}
+}
+</style>
+</head>
+<body>
+<header>
+<span class="status glass">In development</span>
+<a class="glass" href="https://github.com/Andreiutzuw/elea-client/issues" target="_blank" rel="noopener noreferrer">Contact us<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+</header>
+<main>
+<div class="logo"><img src="elea.png" alt="" width="1536" height="1024" style="height:auto"></div>
+<h1>Elea Client</h1>
+<p>An independent PvP client for Minecraft: Java Edition.</p>
+<nav aria-label="About Elea">
+<button class="glass primary" data-open="preview">Explore Elea<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+<button class="glass" data-open="privacy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3.5 5.5V11q0 7 8.5 11 8.5-4 8.5-11V5.5Z"/><path d="m8 12 3 3 5-6"/></svg>Privacy</button>
+</nav>
+</main>
+<footer>Not affiliated with or endorsed by Mojang Studios or Microsoft.<span>Windows <i></i> Minecraft 1.8.9 + OptiFine</span></footer>
+<dialog id="preview" aria-labelledby="preview-title">
+<h2 id="preview-title">Inside Elea</h2>
+<img src="menu.png" width="380" height="215" style="height:auto" alt="Elea’s in-game menu with Singleplayer, Multiplayer and the profile dropdown">
+<h3>Built for 1.8.9 PvP</h3>
+<p>Our Windows preview pairs OptiFine with a custom menu, GPU-rendered glass controls and an animated loading screen. The project is still in development. There’s no public download yet.</p>
+<h3>Account switching in development</h3>
+<p>We’re building a profile dropdown so players can switch between their own Microsoft accounts. Elea needs Minecraft Services access to verify Java Edition ownership, retrieve player profiles and start authenticated game sessions.</p>
+</dialog>
+<dialog id="privacy" aria-labelledby="privacy-title">
+<h2 id="privacy-title">Privacy</h2>
+<h3>Microsoft sign-in</h3>
+<p>The Windows client uses OAuth with PKCE. Microsoft handles your password and verification codes. Elea uses the resulting tokens to request Xbox and Minecraft services. This website has no sign-in form.</p>
+<h3>Saved accounts</h3>
+<p>After successful verification, the client stores your Minecraft name, profile ID, refresh token, favorite status and last-used time on your PC. Windows DPAPI encrypts this data for your Windows user. Removing an account in Elea deletes its saved entry.</p>
+<h3>This website</h3>
+<p>We use no analytics or advertising scripts. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a> hosts this page and processes requests. For questions, use <a href="https://github.com/Andreiutzuw/elea-client/issues">GitHub Issues</a>. Posts are public. Never share credentials or account details.</p>
+</dialog>
+<script>
+for(const button of document.querySelectorAll('[data-open]')){
+ const dialog=document.getElementById(button.dataset.open);
+ const close=document.createElement('button');
+ close.className='close glass';
+ close.setAttribute('aria-label','Close');
+ close.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>';
+ dialog.prepend(close);
+ close.onclick=()=>dialog.close();
+ dialog.onclick=e=>{if(e.target===dialog){
+ const r=dialog.getBoundingClientRect();
+ if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();
+ }};
+ button.onclick=()=>dialog.showModal();
+}
+</script>
+</body>
+</html>
